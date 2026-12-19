@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <main class="dashboard">
+        <header class="topbar">
+            <a class="logo" href="/">Study<span>Flow.</span></a>
+            <span class="status">YOUR STUDY SPACE</span>
+        </header>
+
+        <section class="welcome">
+            <p class="eyebrow">PLAN • FOCUS • ACHIEVE</p>
+            <h1>Make today <span>count.</span></h1>
+            <p class="subtitle">Organize your study tasks and make progress every day.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-icon">📚</span>
+                <p>Total tasks</p>
+                <strong>{{ total }}</strong>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">✅</span>
+                <p>Completed</p>
+                <strong>{{ completed }}</strong>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">⏳</span>
+                <p>Remaining</p>
+                <strong>{{ remaining }}</strong>
+            </div>
+        </section>
+
+        <section class="planner">
+            <div class="section-title">
+                <div>
+                    <p class="eyebrow">YOUR CHECKLIST</p>
+                    <h2>Study tasks</h2>
+                </div>
+                <span class="task-count">{{ total }} tasks</span>
+            </div>
+
+            <form class="add-form" method="POST" action="/">
+                <input
+                    type="text"
+                    name="title"
+                    placeholder="What do you need to study?"
+                    maxlength="100"
+                    required
+                >
+                <button type="submit">+ Add task</button>
+            </form>
+
+            <div class="task-list">
+                {% for task in tasks %}
+                <article class="task-item {% if task.done %}completed{% endif %}">
+                    <form method="POST" action="{{ url_for('complete_task', task_id=task.id) }}">
+                        <button class="check-button" type="submit">
+                            {% if task.done %}✓{% else %}○{% endif %}
+                        </button>
+                    </form>
+
+                    <span class="task-name">{{ task.title }}</span>
+
+                    <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}">
+                        <button class="delete-button" type="submit" aria-label="Delete task">×</button>
+                    </form>
+                </article>
+                {% else %}
+                <div class="empty-state">
+                    <span>📝</span>
+                    <h3>No tasks yet</h3>
+                    <p>Add your first study task above.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <footer>
+            <p>Small steps lead to big achievements.</p>
+            <span>STUDYFLOW © 2026</span>
+        </footer>
+    </main>
+
+</body>
+</html>
